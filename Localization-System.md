@@ -1,0 +1,3 @@
+PwC will be promoting Bodylogical to other countries (Japan, etc.), so a localization system is required to display different languages. Also, we wish to have the language text as separate files such that PwC can make changes without opening Unity.
+
+All localization scripts are located in the [localization directory](https://github.com/RussellXie7/BodylogicalAR_iOS/tree/master/Assets/Scripts/Localizations). Also, there is [manager](https://github.com/RussellXie7/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) that does overall control.
