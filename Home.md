@@ -16,6 +16,7 @@ Assets/Resources store data to by dynamically loaded at runtime. However, some o
 - Localization
 - Data Loading
 - Tutorial
-- Main Game Loop
+- Interaction
+- Game Loop and States
 - Stages
 - Visualizations
