@@ -16,7 +16,7 @@ You should probably return to this after you finish reading the documentation. I
 
 This app is intended to demonstrate the functionalities of PwC's Bodylogical simulator. Bodylogical is a health data simulator where, given a person's lifestyle data (food intake, exercise/workload, sleep, prescription adherence), calculates different data to predict his/her future life. This app's users will be PwC's clients, and the use cases will be meetings where PwC staff promote the simulator to their clients.
 
-The main game logic is as follows: User finds a plane large enough to place a stage -- user chooses an archetype to simulate -- user observes the archetype's activities -- user discovers "surprises", such as an inability to keep jogging -- user goes to Internals to see the problem with the organs -- user goes to Line Chart to see the numbers -- user changes paths to observe the changes to numbers -- user switches back to Activity/Internals to see how the archetype becomes.
+The main game logic is as follows: User finds a plane large enough to place a stage -- user chooses an archetype to simulate -- user reads the character's background, and examines the lifestyle data -- user observes the archetype's activities -- user discovers "surprises", such as an inability to keep jogging -- user goes to Internals to see the problem with the organs -- user goes to Line Chart to see the numbers -- user changes paths to observe the changes to numbers -- user switches back to Activity/Internals to see how the archetype becomes.
 
 # Project Structure
 
