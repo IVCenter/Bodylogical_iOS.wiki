@@ -4,7 +4,9 @@ This is the home page for the documentation of Bodylogical AR iOS.
 
 You should probably return to this after you finish reading the documentation. It is included here to raise awareness.
 
-1. Whenever a new text component is added, change
+1. Do NOT arbitrarily switch target. Sometimes, when Unity crashes and you reopen it, it would complain about unsupported target and asks to switch target to PC standalone. In this situation, try restarting your computer. It takes about half an hour (depending on your computer's configuration) to switch back to iOS, so please don't do this unless it is the last resort.
+
+2. Whenever a new text component is added, change
 - Its font to Helvetica (or whatever font PwC gives),
 - Its color to white (white looks clearer in multicolored backgrounds),
 - If this text requires localization, add LocalizedText script and set the key and parameters accordingly.
