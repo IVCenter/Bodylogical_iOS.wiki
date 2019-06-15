@@ -12,6 +12,10 @@ You should probably return to this after you finish reading the documentation. I
 - If this text requires localization, add [LocalizedText](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizedText.cs) script and set the key and parameters accordingly.
 - Even if the content is determined at runtime (e.g., the id is unknown until the user makes a decision), still put some placeholders to remind yourself what this text is for and to enable layout design.
 
+3. Whenever you want to replace a human model with another, in the prefab,
+- Add a capsule collider and a [HumanInteract](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Interactable/HumanInteract.cs) so that they can be selected by the user.
+- Add a [PinModel](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Controls/PinModel.cs) to the model. This is because the animations we have will shift the human's position and rotation. To have better control of the model's Transform, we have to "freeze" their position and rotation, and then control their parent object's Transform.
+- Set the animator to [Archetype](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Animations/Activities/Archetype.controller).
 # Overview
 
 This app is intended to demonstrate the functionalities of PwC's Bodylogical simulator. Bodylogical is a health data simulator where, given a person's lifestyle data (food intake, exercise/workload, sleep, prescription adherence), calculates different data to predict his/her future life. This app's users will be PwC's clients, and app will be used in meetings where PwC staff promote the simulator to the potential simulator buyers.
