@@ -1,1 +1,5 @@
-TODO
+The app is like a state machine: it has different "states", or [Game Phases](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/GamePhase.cs), and can switch among these states.
+
+The [Master Manager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/MasterManager.cs) controls the main game loop. There is a method `GameRunning()` that responds to different game states. Take a look at the methods to get an overall idea of what interaction is need to switch states, and what is done while the state is changing.
+
+The manager script also handles the menus and `Reset()` functionality. When you add new code to the app, consider carefully what you have changed, and what is needed to revert it. You probably need to write this into the `Reset()` method of the corresponding manager (not necessarily Master Manager).
