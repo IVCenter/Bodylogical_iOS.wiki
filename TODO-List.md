@@ -1,10 +1,10 @@
-1. Discuss with Xu about TestFlight. For an app to be deployed for testing, we might need to take a photo featuring a physical iOS device and real-world interactions.
+1. Discuss with Xu about TestFlight (Apple's platform for deploying apps for internal testing). For an app to be deployed for testing, we might need to shoot a video featuring a physical iOS device and a human finger interacting with the screen.
 
 2. Redesign the ribbon charts so that the colors are independent of the path choices. We could have color gradient from status to status.
 
 3. When the blend shapes are completed, transform all human models to blend shapes, and set the blend shapes according to their health in Activity visualization.
 - Blend shape: https://docs.unity3d.com/Manual/BlendShapes.html
-- Also, see [Large Heart Display](https://github.com/RussellXie7/BodylogicalAR_iOS/blob/master/Assets/Scripts/Visualizer/Prius/LargeHeartDisplay.cs).
+- Also, see [Large Heart Display](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Visualizer/Prius/LargeHeartDisplay.cs).
 
 4. Discuss with PwC for real data. Replace the placeholder data with real data. Discuss with the team for a design to put the character's background stories in the "Input" panels (which displays food, sleep, exercise and adherence).
 - Probably get the API from PwC and run custom simulations.
