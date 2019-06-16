@@ -8,6 +8,8 @@ The Stage in MainScene is a huge container of everything needed for the visualiz
 
 When a plane is determined, the manager calculates where to place the stage. It makes a ray cast from the center of the screen and sees if the ray hits the plane. If it does, then it places the stage (`UpdateStageTransform()`). It then calculates the rotation of the stage: if the user (Camera) is over 90 degrees from the stage's front, it would rotate the stage by 90 degrees (`AdjustStageRotation`).
 
+After that, the characters will start waving hands at you, wishing to be selected. This is achieved by writing a [custom state machine](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Controls/IdleAnimationState.cs). For more information, see https://docs.unity3d.com/ScriptReference/StateMachineBehaviour.html.
+
 ## Switching Visualizations
 
 The control panel buttons are hooked to StageManager's `Switch[Visualization]` methods. It then delegates to each individual visualization manager to set up and start the visualization.
