@@ -2,7 +2,7 @@
 
 PwC will be promoting Bodylogical to other countries (Japan, etc.), so a localization system is required to store, display and switch to different languages. Also, we wish to have the language text as separate files such that PwC can make changes without opening Unity or recompiling the project.
 
-All localization scripts are located in the [localization directory](https://github.com/CalVR/BodylogicalAR_iOS/tree/master/Assets/Scripts/Localizations). Also, there is the [Localized Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) that does overall control. The actual localization files are located at [Assets/Resources/Localizations](https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Resources/Localizations).
+All localization scripts are located in the [localization directory](https://github.com/CalVR/BodylogicalAR_iOS/tree/master/Assets/Scripts/Localizations). Also, there is the [Localizeation Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) that does overall control. The actual localization files are located at [Assets/Resources/Localizations](https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Resources/Localizations).
 
 Currently only English and Japanese are added, and the Japanese localization consist largely of placeholders. We would expect PwC professionals to do the actual translation.
 
@@ -44,11 +44,11 @@ Year: 2025, 30 Years Old
 
 The id format is [section].[field]. For example, to get the name of the archetype with id number 1, the localized id string would be "Archetypes.P1Name".
 
-There is a static class [Localized Dicts](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizationDicts.cs) that allows you to store some general correspondence. In this example, the [HealthStatus](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthStatus.cs) enums are mapped to their respective id strings. This would reduce code size and memory, for the individual scripts no longer need to store a private dict within themselves.
+There is a static class [Localized Dicts](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizationDicts.cs) that allows you to store some general correspondence. You can see that the [Health Status](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthStatus.cs) enums are mapped to their respective id strings. This would reduce code size and memory, for the individual scripts no longer need to store a private dict within themselves.
 
 # Localized Text and Localization Manager
 
-Finally we are about to see the last piece of the puzzle -- [Localized Text](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizedText.cs) and [Localized Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs).
+Finally we are about to see the last piece of the puzzle -- [Localized Text](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizedText.cs) and [Localization Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs).
 
 The Localized Text is basically a Localized Group and can be simplified by using a Localized Group. However, it is a `MonoBehaviour` and should be attached to a Text game object. When you need to set the localized text, use `SetText()`. The script will hold the parameters passed in in case the user switches language midway through the app (if we don't store the parameters, the script doesn't know what id to look up in the Localization dictionary!). There is also the `Clear()` to clear the text.
 
