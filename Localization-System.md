@@ -19,6 +19,7 @@ A Localization object consists of several sections, each section represented as 
 Sometimes we want to insert some text inside a localized text. For example, when we want to display age, we might have:
 
 Age: 25
+
 年齢：25
 
 Notice that the parameter (age) is just a number; it does not need to be localized.
@@ -26,6 +27,7 @@ Notice that the parameter (age) is just a number; it does not need to be localiz
 As another example, if we want to display name, we might have:
 
 Name: Barney
+
 名前：バーニー
 
 As is discussed in [Data Loading](https://github.com/CalVR/Bodylogical_iOS/wiki/Data-Loading), names are stored in localization files. So the parameter (name) also needs to be localized.
@@ -33,6 +35,7 @@ As is discussed in [Data Loading](https://github.com/CalVR/Bodylogical_iOS/wiki/
 And there might be more than one parameters, for example, when we want to display the current year and the character's age:
 
 Year: 2025, 30 Years Old
+
 2025年、30歳
 
 [Localized Param](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizedParam.cs) and [Localized Group](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Localizations/LocalizedGroup.cs) are used to resolve this issue. A Localized Param is a parameter for a localized text; it contains a boolean to specify if this parameter is localized as well. A Localized Group consists of an id and a list of Localized Params.
