@@ -26,12 +26,12 @@ Many interactables, including Buttons, have an animation. (like a button press).
 
 The main class is [Component Animation](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Animations/ComponentAnimation.cs). The `Invoke()` method would start the animation, and `Stop()` would stop it. Notice that `Invoke()` receives an optional callback function that will be executed after the animation is complete. It will not be executed if `Stop()` is called to force terminate the animation.
 
-Each of the sub classes need to implement
+Each of the sub classes needs to implement
 ```C#
 IEnumerator Animate(); // the actual animation
 void Jump(); // jumps to the state "as if" the animation has completed
 ```
-`Invoke()` will call `Animate()`, while `Jump()` is used within scripts to quickly jump to different states (like [Switcher](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/UI/Switcher.cs).
+`Invoke()` will call `Animate()`, while `Jump()` is used within scripts to quickly jump to different states (like [Switcher](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/UI/Switcher.cs)).
 
 ## Slider
 
