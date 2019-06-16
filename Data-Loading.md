@@ -31,9 +31,9 @@ Scripts on data loading are stored in [Scripts/Data](https://github.com/CalVR/Bo
 ## The CSV Parser
 The data is stored as csv files. Unity (or C#) has no native support for csv, so I wrote [one](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Data/CSVParser.cs) by myself. There is a bug with separaters such that would cause parsing errors on csv files containing multiple viable separators, so be careful with the data files being parsed.
 
-There are two `LoadCsv` method. The second one is buggy and is never used, so can be safely removed from the script. The usage for the first one is
+There are two `LoadCsv()` method. The second one is buggy and is never used, and can be safely removed from the script. The usage for the first one is
 ```C#
-CSVParser.LoadCsv<T>(str)
+CSVParser.LoadCsv<T>(string str);
 ```
 where `str` is the csv string (NOT filename). For `<T>` pass in the type you want it to convert. For example, if you want to parse [Archetypes.csv](https://docs.unity3d.com/ScriptReference/Resources.Load.html), you need to do
 ```C#
