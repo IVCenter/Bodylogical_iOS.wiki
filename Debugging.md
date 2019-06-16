@@ -1,4 +1,4 @@
-It is rather tedious to build the app to the mobile device every time you change some code and wish to test. Instead, there are tools to run the app within the Unity editor.
+It is rather tedious to build the app to the mobile device every time you change some code and wish to test. Luckily, there are tools to run the app within the Unity editor.
 
 # ARKit Plugin
 
@@ -18,7 +18,7 @@ The [documentation](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Asset
 
 - ARKit Unity Plugin has been deprecated (see https://bitbucket.org/Unity-Technologies/unity-arkit-plugin/src/default/). This means we are unable to try some of the features of ARKit 3.
 
-- However, ARFoundation is still a preview package. See https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@2.2/manual/index.html for instructions on how to install them. One thing to notice that is when you open Package Manager, remember to select "Show Preview Packages" in settings.
+- However, ARFoundation is still a preview package. See https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@2.2/manual/index.html for instructions on how to install them. One thing to notice is that when you open Package Manager, remember to select "Show Preview Packages" in settings.
 
 - This means that there might be unexpected errors. The error that I encountered is similar to this: https://forum.unity.com/threads/error-when-building-samplescene-from-arfoundation-to-iphone-6s.545338/ However, I have found no solution to the problem.
 
