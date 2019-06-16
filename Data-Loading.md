@@ -11,7 +11,7 @@
   - [Ranges.csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/Ranges.csv) specifies the range of each biomarker. Each range has a "gender", since the criteria for different genders might be different. There is no "lower range" (for example, being underweight but not overweight). Values between `min` to `warning` are considered healthy, `warning` to `upper` moderate, and `upper` to `max` unhealthy.
 
 - Localization files
-  - Filename is formatted as `locale-<language>.xml`. [LocalizationManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) will look for localization files of this format in order to load the languages to the app.
+  - Filename is formatted as "locale-[language].xml". [LocalizationManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) will look for localization files of this format in order to load the languages to the app.
 
 - Archetype models
   - These are prefabs of 3D human models. When the app starts, it looks through the data file and selects the correct model for each archetype.
