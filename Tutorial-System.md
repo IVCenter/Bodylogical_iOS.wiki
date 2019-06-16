@@ -1,17 +1,17 @@
 # Overview
 
 The [Tutorial Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/TutorialManager.cs) script controls the following three parts:
-- Instructions
+- Instruction
 - Status
 - Tutorial panel
 
-# Instructions
+# Instruction
 
 The instruction is the text floating on the top of the screen. It will stay there until the user completes the action. Use `ShowInstruction()` and `ClearInstruction()` to display and clear the instruction text.
 
 # Status
 
-The status is the text floating at the bottom of the screen. As its name suggests, it is supposed to trigger when a state changes -- when the user clicks on a button, switches to a new visualization, etc. It will shop up for a short time, and then will be cleared. Use `ShowStatus()` to display the status text.
+The status is the text floating at the bottom of the screen. As its name suggests, it is supposed to trigger when a state changes -- when the user clicks on a button, switches to a new visualization, etc. It will show up for a short time, and will be cleared after that. Use `ShowStatus()` to display the status text.
 
 # Tutorial Panel
 
