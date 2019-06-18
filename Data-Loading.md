@@ -19,9 +19,9 @@
 
 ## Loading Assets from Resources
 
-According to https://learn.unity.com/tutorial/assets-resources-and-assetbundles Section 3 the best practice of using Resources is to not use it. We are using it because everything in Resources except the 3D model files will go on the server in the future. The tutorial also covers AssetBundles as an alternative to Resources. You can try to move the 3D models from resources to AssetBundles.
+According to https://learn.unity.com/tutorial/assets-resources-and-assetbundles Section 3, the best practice of using Resources is to not use it. We are using it because everything in Resources except the 3D model files will go on the server in the future. The tutorial also covers AssetBundles as an alternative to Resources. You can try to move the 3D models from resources to AssetBundles.
 
-We use the method `Resources.Load` to load assets to resources. For usage, see https://docs.unity3d.com/ScriptReference/Resources.Load.html
+We use the method `Resources.Load()` to load assets to resources. For usage, see https://docs.unity3d.com/ScriptReference/Resources.Load.html
 
 Notice that when you load a file, you do not need to include its extension (`.csv`, etc.)
 
