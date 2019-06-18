@@ -13,7 +13,6 @@ You should probably return to this after you finish reading the documentation. I
 - Even if the content is determined at runtime (e.g., the id is unknown until the user makes a decision), still put some placeholders to remind yourself what this text is for and to enable layout design.
 
 3. Whenever you want to replace a human model with another, in the prefab,
-- Add a capsule collider and a [HumanInteract](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Interactable/HumanInteract.cs) so that they can be selected by the user.
 - Add a [PinModel](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Controls/PinModel.cs) to the model. This is because the animations we have will shift the human's position and rotation. To have better control of the model's Transform, we have to "freeze" their position and rotation, and then control their parent object's Transform.
 - Set the animator to [Archetype](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Animations/Activities/Archetype.controller).
 # Overview
