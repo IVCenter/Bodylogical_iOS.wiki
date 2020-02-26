@@ -1,6 +1,6 @@
 # Overview
 
-The [Tutorial Manager](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Scripts/Managers/TutorialManager.cs) script controls the following three parts:
+The [Tutorial Manager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/TutorialManager.cs) script controls the following three parts:
 - Instruction
 - Status
 - Tutorial panel
