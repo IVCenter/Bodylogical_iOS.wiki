@@ -28,15 +28,15 @@ All imported assets go to [Assets/Imported](https://github.com/CalVR/Bodylogical
 [Assets/Resources](https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Resources) store data to by dynamically loaded at runtime. However, some of those are expected to be downloaded from a remote server (so that PwC can modify archetype data easily, without us having to recompile the app each time) and should be removed from Resources once the server is set up.
  
 # Scripting Structure
-- [Localization](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Localization-System)
-- [Data Loading](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Data-Loading)
-- [Tutorial](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Tutorial-System)
-- [Interaction](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Interaction-System)
-- [Game Loop and States](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Game-Loop-and-Game-States)
-- [Stages](https://github.com/CalVR/BodylogicalAR_iOS/wiki/The-Stage)
-- [Visualizations](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Visualizations)
+- [Localization](https://github.com/CalVR/Bodylogical_iOS/wiki/Localization-System)
+- [Data Loading](https://github.com/CalVR/Bodylogical_iOS/wiki/Data-Loading)
+- [Tutorial](https://github.com/CalVR/Bodylogical_iOS/wiki/Tutorial-System)
+- [Interaction](https://github.com/CalVR/Bodylogical_iOS/wiki/Interaction-System)
+- [Game Loop and States](https://github.com/CalVR/Bodylogical_iOS/wiki/Game-Loop-and-Game-States)
+- [Stages](https://github.com/CalVR/Bodylogical_iOS/wiki/The-Stage)
+- [Visualizations](https://github.com/CalVR/Bodylogical_iOS/wiki/Visualizations)
 
 # Other Reference
-- [Debugging](https://github.com/CalVR/BodylogicalAR_iOS/wiki/Debugging)
-- [TODO List](https://github.com/CalVR/BodylogicalAR_iOS/wiki/TODO-List)
+- [Debugging](https://github.com/CalVR/Bodylogical_iOS/wiki/Debugging)
+- [TODO List](https://github.com/CalVR/Bodylogical_iOS/wiki/TODO-List)
 - [Google Drive](https://drive.google.com/drive/u/1/folders/0AFNT0ttAP8l-Uk9PVA) -- Sophia will upload app designs and storyboards here.
