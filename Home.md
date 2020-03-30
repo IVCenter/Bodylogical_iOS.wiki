@@ -28,8 +28,8 @@ All imported assets go to [Assets/Imported](https://github.com/CalVR/Bodylogical
 
 [Assets/Resources](https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Resources) store data to by dynamically loaded at runtime. Currently, there is no plan for making the data remotely available through a server.
  
-# Scripting Structure]
-- [Components] (https://github.com/CalVR/Bodylogical_iOS/wiki/Components)
+# Scripting Structure
+- [Components](https://github.com/CalVR/Bodylogical_iOS/wiki/Components)
 - [Localization](https://github.com/CalVR/Bodylogical_iOS/wiki/Localization-System)
 - [Data Loading](https://github.com/CalVR/Bodylogical_iOS/wiki/Data-Loading)
 - [Tutorial](https://github.com/CalVR/Bodylogical_iOS/wiki/Tutorial-System)
