@@ -1,6 +1,6 @@
 This is the home page for the documentation of Bodylogical AR iOS.
 
-# Tips:
+# Tips
 
 1. Do NOT arbitrarily switch the build target. Sometimes, when Unity crashes and you reopen it, it would complain about unsupported target and asks to switch target to PC standalone. In this situation, try restarting your computer. Depending on your computer specs, It usually takes about half an hour to switch back to iOS after you switch to PC, so please don't do this unless restarting does not work and it is the last resort.
 
