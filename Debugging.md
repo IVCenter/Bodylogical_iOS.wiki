@@ -1,25 +1,25 @@
-It is rather tedious to build the app to the mobile device every time you change some code and wish to test. Luckily, there are tools to run the app within the Unity editor.
+It is rather tedious to build the app to the mobile device every time you change some code and wish to test. The old ARKit library contains a plugin called [ARKitRemote](https://blogs.unity3d.com/2017/08/03/introducing-the-unity-arkit-remote/) that allows you to debug the app with the iOS device without having to deploy the app to the device. With ARKitRemote, you are able to test all AR features, including plane tracking.
 
-# ARKit Plugin
+ARFoundation, on the other hand, does not have a proper remote debugging tool. However, our app is not AR-heavy as we are only using the plane-tracking functionality of ARFoundation. This means that if we can separate plane finding and the rest of the logic, we can debug the app logic on the editor, without executing the ARFoundation code. We also need a new set of camera controls to navigate in the 3D space.
 
-The older ARKit plugin contains a tool called ARKit Remote. For more details, see https://blogs.unity3d.com/2017/08/03/introducing-the-unity-arkit-remote/
+Therefore, I added two additional scripts, [Debug Switch](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Debug/DebugSwitch.cs) and [Debug Camera](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Debug/DebugCamera.cs). There are also slight modifications to [StartPanelManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/StartPanelManager.cs) and [InputManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/InputManager.cs).
 
-The [documentation](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Imported/UnityARKitPlugin/ARKitRemote/ARKITREMOTE.txt) contains detailed steps for debugging in the editor. Basically, you need to
-- Build [UnityARKitRemote scene](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Imported/UnityARKitPlugin/ARKitRemote/UnityARKitRemote.unity) to your iOS device (remember to set a different display name and bundle identifier to not get mixed up with the main app),
-- Include [ARKitRemoteConnection prefab](https://github.com/CalVR/BodylogicalAR_iOS/blob/master/Assets/Imported/UnityARKitPlugin/ARKitRemote/ARKitRemoteConnection.prefab) to your scene of testing (which is already included in the main scene),
-- Connect your device to your computer, and run the connection scene on your device,
-- Hit "play" in the editor, and at the top of the console window, select your device from the "Connected Players" dropdown,
-- Click the black button in the "Game" window,
-- And move your device around. The game window should render what the camera has taken.
+# Start Panel Manger
 
-# ARFoundation
+By using a state machine, we put the AR plane-finding logic in the `FindPlane` state, and put non-AR logic in other states. This achieves a natural separation of logic. If I skip the `FindPlane` state, I will not invoke the ARFoundation code.
 
-- ARFoundation is Unity's official AR package that supports both ARCore (Android) and ARKit (iOS). This would allow us to switch between the two systems relatively quickly.
+The entry point of the app is in `StartPanelManager`, when the user will be prompted to select a language and toggle the tutorials. In the `Confirm()` method, the script will set the next state after the user confirmed her choice. If it detects that the app is running in the editor, it would skip `FindPlane` stage completely. 
 
-- ARKit Unity Plugin has been deprecated (see https://bitbucket.org/Unity-Technologies/unity-arkit-plugin/src/default/). This means we are unable to try some of the features of ARKit 3.
+# Input Manager
 
-- However, ARFoundation is still a preview package. See https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@2.2/manual/index.html for instructions on how to install them. One thing to notice is that when you open Package Manager, remember to select "Show Preview Packages" in settings.
+The input is managed by the Unity Event System. For more information, see [Interaction System](https://github.com/CalVR/Bodylogical_iOS/wiki/Interaction-System). Long story short, it supports multiple kinds of input, including screen touch and mouse click. Thus, we do not need significant changes to our input system.
 
-- This means that there might be unexpected errors. The error that I encountered is similar to this: https://forum.unity.com/threads/error-when-building-samplescene-from-arfoundation-to-iphone-6s.545338/ However, I have found no solution to the problem.
+The only thing we need to adapt is the "double tap" on the screen. Although this is not used in the main logic, it would still be nice to have it in case we need to change our interaction. We can treat a mouse right click as a double tap, which is the common approach. A couple of `if` statements in the Input Manager should do the trick.
 
-- This also means that no editor debugging tool is available for ARFoundation. There is one for alpha preview, but it does not work with Unity 2019. Please check https://forum.unity.com/threads/ar-remote-tool-alpha-preview.573229/ for more updates.
+# Debug Camera
+
+To navigate in the 3D scene, we need to move our camera. I adapted the script from http://wiki.unity3d.com/index.php/SmoothMouseLook to make a simple debug camera that runs only in the editor. This script is supposed to work in full screen, and will not work well in play mode, but it should be enough for simple camera rotation.
+
+# Debug Switch
+
+Finally we need to switch between the debug camera and the AR camera, along with all ARFoundation components, depending on the device we are running. The script simply does that.
