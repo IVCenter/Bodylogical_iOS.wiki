@@ -2,24 +2,24 @@
 ## Data files
 [Assets/Resources](https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Resources) holds all resources that need to be dynamically loaded. Specifically, they include:
 - Archetype data
-  - [Archetypes.csv](https://docs.unity3d.com/ScriptReference/Resources.Load.html) gives general information about the archetypes: id, gender, age, health status, and the filename of the 3D model to use. Note that name and occupation are not included in this file. The reason is that we need multi-language support. To fit the data into our localization system, names and occupations are recorded in localization files, by the localization id strings of `Archetyps.P[id]Name` and `Archetypes.P[id]Occupation` Others, like [gender](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/Gender.cs) and [health status](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthStatus.cs), are first parsed into Enums and then sent to the localization system.
+  - [Archetypes.csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/Archetypes.csv) gives general information about the archetypes: id, gender, age, health status, and the filename of the 3D model to use. Note that name and occupation are not included in this file. The reason is that we need multi-language support. To fit the data into our localization system, names and occupations are recorded in localization files, by the localization id strings of `Archetyps.P[id]Name` and `Archetypes.P[id]Occupation`. Others, like [gender](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/Gender.cs) and [health status](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthStatus.cs), are first parsed into Enums and then sent to the localization system.
 
   - [P[id]Lifestyle.csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/P1Lifestyle.csv) specifies each archetype's lifestyle. Since we only have one set of data for now, there is only `P1Lifestyle.csv` (same for others). There are three lifestyle entries, each corresponding to a "path"/[Health Choice](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthChoice.cs). Each lifestyle includes food intake (calories), exercise (hours of exercise), sleep (hours of sleep), and prescription adherence (as a [status](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/HealthStatus.cs)). These are regarded as the "input" to the Bodylogical simulator.
 
   - [P[id][Path].csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/P1Minimal.csv) specifies the detailed biomarkers of the archetype. They are regarded as the "output" to the Bodylogical simulator. **NOTICE** that the `age` field is not used and can be removed (along with the `age` field in the [Heatlh script](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Data/Health.cs).
 
-  - [Ranges.csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/Ranges.csv) specifies the range of each biomarker. Each range has a "gender", since the criteria for different genders might be different. There is no "lower range" (for example, being underweight but not overweight). Values between `min` to `warning` are considered healthy, `warning` to `upper` moderate, and `upper` to `max` unhealthy.
+  - [Ranges.csv](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Resources/Data/Ranges.csv) specifies the range of each biomarker. Each range has a [gender](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Enums/Gender.cs) field, since the criteria for different genders might be different. There is no "lower range" (for example, being underweight). All metrics have a hard range of `min` to `max`. Values between `min` to `warning` are considered healthy, `warning` to `upper` moderate, and `upper` to `max` unhealthy.
 
 - Localization files
-  - Filename is formatted as "locale-[language].xml". [LocalizationManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) will look for localization files of this format in order to load the languages to the app.
+  - Filename is formatted as "locale-[language].xml". [LocalizationManager](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Managers/LocalizationManager.cs) will look for localization files of this format and load them into the app when prompted.
 
 - Archetype models
-  - These are prefabs of 3D human models. When the app starts, it looks through the data file and selects the correct model for each archetype.
+  - These are prefabs of 3D human models. When the app starts, it looks through the Archetypes.csv file and selects the correct model for each archetype.
   - When the blend shapes are completed, the prefabs should be moved here for dynamic loading. See the [home page](https://github.com/CalVR/Bodylogical_iOS/wiki) for instructions on moving.
 
 ## Loading Assets from Resources
 
-According to https://learn.unity.com/tutorial/assets-resources-and-assetbundles Section 3, the best practice of using Resources is to not use it. We are using it because everything in Resources except the 3D model files will go on the server in the future. The tutorial also covers AssetBundles as an alternative to Resources. You can try to move the 3D models from resources to AssetBundles.
+According to https://learn.unity.com/tutorial/assets-resources-and-assetbundles Section 3, the best practice of using Resources is to not use it. The tutorial also covers AssetBundles as an alternative to Resources. You can try to move the 3D models from resources to AssetBundles.
 
 We use the method `Resources.Load()` to load assets to resources. For usage, see https://docs.unity3d.com/ScriptReference/Resources.Load.html
 
@@ -31,16 +31,16 @@ Scripts on data loading are stored in [Scripts/Data](https://github.com/CalVR/Bo
 ## The CSV Parser
 The data is stored as csv files. Unity (or C#) has no native support for csv, so I wrote [one](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Data/CSVParser.cs) by myself. There is a bug with separaters such that would cause parsing errors on csv files containing multiple viable separators, so be careful with the data files being parsed.
 
-There are two `LoadCsv()` method. The second one is buggy and is never used, and can be safely removed from the script. The usage for the first one is
+Take a look at the `LoadCsv()` method. The usage is
 ```C#
 CSVParser.LoadCsv<T>(string str);
 ```
-where `str` is the csv string (NOT filename). For `<T>` pass in the type you want it to convert. For example, if you want to parse [Archetypes.csv](https://docs.unity3d.com/ScriptReference/Resources.Load.html), you need to do
+where `str` is the csv string (NOT filename). For the generic `<T>`, pass in the type you want it to convert. For example, if you want to parse Archetypes.csv, you need to write
 ```C#
 TextAsset textAsset = Resources.Load<TextAsset>("Data/Archetypes");
 List<Archetype> archetypes = CSVParser.LoadCsV<Archetype>(textAsset.text);
 ```
-This is exactly what is done in [Archetype Container script](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Data/ArchetypeContainer.cs). Take a look at other container scripts to see what data classes are used in the app and how they are referred to across the scripts.
+This is exactly what is done in [Archetype Loader](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/DataLoader/ArchetypeLoader.cs). Take a look at other loader scripts to see what data classes are used in the app and how they are referred to across the scripts.
 
 ## Calculation
 The [Health Range script](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Data/HealthRange.cs) includes a method for calculating a 0-100 score from a given biomarker. It does so by considering 60-100 as healthy (so min-warning), 30-60 as moderate (warning-upper), and 0-30 as unhealthy (upper-max).
