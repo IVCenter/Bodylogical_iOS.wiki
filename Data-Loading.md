@@ -52,10 +52,3 @@ The [Health Util Script](https://github.com/CalVR/Bodylogical_iOS/blob/master/As
 
 ### Organ Health
 See `[Organ]Heath` scripts for more information. Each organ only uses part of the data to calculate a health status. Those scores are used in Prius visualization.
-
-# Server
-If we put everything in the Resources folder, each time PwC wishes to change some data, be it the biomarkers or localizations, it would require a complete recompile of the app. Our goal is that, once we ship the app to PwC, they would not ask us for rebuilds. The solution is to set up a server for storing data. 
-
-Though the server has not been set up, I would expect that it stores all the text files mentioned above, along with a version number (e.g, version 1). When the app starts up in an environment with Internet connection, it would first check if the version of the data matches the one on the server. If not, it would download and save the data from the server and update its version number. Otherwise, it would keep using the data it saved.
-
-The 3D model files should not be stored in the server because they rely on 3D models which would be too huge to download. Also, prefabs usually won't be modified outside of the Unity editor.
