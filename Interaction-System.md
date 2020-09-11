@@ -20,19 +20,6 @@ In Interactable's `Start()`, it detects if the game object has an Event Trigger,
 
 Take a look at different Interactables and see how they implemented the three virtual methods.
 
-## Animations
-
-Many interactables, including Buttons, have an animation. (like a button press). This is achieved by the [Animation] https://github.com/CalVR/Bodylogical_iOS/tree/master/Assets/Scripts/Animations). Do not confuse this with human animations.
-
-The main class is [Component Animation](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Animations/ComponentAnimation.cs). The `Invoke()` method would start the animation, and `Stop()` would stop it. Notice that `Invoke()` receives an optional callback function that will be executed after the animation is complete. It will not be executed if `Stop()` is called to force terminate the animation.
-
-Each of the sub classes needs to implement
-```C#
-IEnumerator Animate(); // the actual animation
-void Jump(); // jumps to the state "as if" the animation has completed
-```
-`Invoke()` will call `Animate()`, while `Jump()` is used within scripts to quickly jump to different states.
-
 ## Slider
 
 The [Slider](https://github.com/CalVR/Bodylogical_iOS/blob/master/Assets/Scripts/Interactable/SliderInteract.cs) is a little tricky, because the user's finger might not stick to the slider slot, yet the handle still needs to travel along the slot. There are two Transforms: left point and right point, and the handle `Lerp()`s between the two handles. In its `OnTouchHold()` method, there are some linear algebra done to calculate the rotation of the finger with respect to the camera. The rotation is then translated to an actual distance to move the handle.
