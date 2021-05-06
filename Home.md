@@ -21,11 +21,8 @@ All imported assets go to [Assets/Imported](https://github.com/IVCenter/Bodylogi
 - [Tutorial](https://github.com/IVCenter/Bodylogical_iOS/wiki/Tutorial-System)
 - [Interaction](https://github.com/IVCenter/Bodylogical_iOS/wiki/Interaction-System)
 - [App States](https://github.com/IVCenter/Bodylogical_iOS/wiki/App-States)
-- [Stages](https://github.com/IVCenter/Bodylogical_iOS/wiki/The-Stage)
 - [Visualizations](https://github.com/IVCenter/Bodylogical_iOS/wiki/Visualizations)
-
 - [Debugging](https://github.com/IVCenter/Bodylogical_iOS/wiki/Debugging)
-
 
 # Implementation Tips
 
